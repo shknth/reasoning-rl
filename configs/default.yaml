@@ -1,0 +1,124 @@
+# Reasoning-RL Default Configuration
+# GRPO Training for Chain-of-Thought Emergence
+
+# =============================================================================
+# Model Configuration
+# =============================================================================
+model:
+  name: "Qwen/Qwen2.5-7B"
+  ref_name: null  # Reference model (defaults to model.name)
+  use_flash_attention: true
+  gradient_checkpointing: true
+  bf16: true
+  tf32: true
+
+# =============================================================================
+# LoRA Configuration (Optional)
+# =============================================================================
+lora:
+  enabled: false
+  r: 64
+  alpha: 128
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+# =============================================================================
+# Training Configuration
+# =============================================================================
+training:
+  # Basic settings
+  output_dir: "./outputs"
+  num_epochs: 3
+  max_steps: -1  # -1 means use num_epochs
+  seed: 42
+  
+  # Batch settings
+  batch_size: 4  # Prompts per batch
+  gradient_accumulation_steps: 4
+  
+  # Optimizer settings
+  learning_rate: 1.0e-6
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  warmup_ratio: 0.1
+  warmup_steps: 0  # Overrides warmup_ratio if > 0
+
+# =============================================================================
+# GRPO-Specific Configuration
+# =============================================================================
+grpo:
+  # Group sampling
+  group_size: 8  # Completions per prompt (G)
+  temperature: 0.7
+  top_p: 0.95
+  top_k: 50
+  max_new_tokens: 1024
+  min_new_tokens: 64
+  
+  # Policy optimization
+  kl_coef: 0.05  # KL divergence penalty (β)
+  clip_range: 0.2  # PPO clipping range (ε)
+  value_clip_range: 0.2
+  gamma: 1.0  # Discount factor
+  gae_lambda: 0.95
+  normalize_advantages: true
+  advantage_whitening: true
+
+# =============================================================================
+# Reward Configuration
+# =============================================================================
+reward:
+  correctness_weight: 1.0
+  format_weight: 0.1
+  self_correction_bonus: 0.2
+  length_penalty: 0.001
+  min_response_length: 50
+  max_response_length: 2048
+  intermediate_step_reward: 0.05
+
+# =============================================================================
+# Dataset Configuration
+# =============================================================================
+data:
+  train_dataset: "gsm8k"
+  eval_dataset: "gsm8k"
+  max_train_samples: null
+  max_eval_samples: 500
+
+# =============================================================================
+# Prompt Configuration
+# =============================================================================
+prompt:
+  system: |
+    You are a helpful assistant that solves math problems step by step.
+    Think through the problem carefully, showing your reasoning at each step.
+    Use <think>...</think> tags to show your reasoning process.
+    After your reasoning, provide the final answer in the format: #### [answer]
+
+# =============================================================================
+# Logging & Checkpointing
+# =============================================================================
+logging:
+  wandb_project: "reasoning-rl"
+  wandb_run_name: null
+  wandb_entity: null
+  log_every_n_steps: 10
+  eval_every_n_steps: 250
+  save_every_n_steps: 500
+  save_total_limit: 3
+
+# =============================================================================
+# Infrastructure
+# =============================================================================
+infra:
+  num_gpus: 1
+  distributed: false
+  use_ray: false
+

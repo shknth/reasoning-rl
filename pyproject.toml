@@ -1,0 +1,99 @@
+[project]
+name = "reasoning-rl"
+version = "0.1.0"
+description = "Mini-o1: Mathematical CoT Emergence via GRPO - Group Relative Policy Optimization for Chain-of-Thought reasoning"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Shashikanth Bokka" }
+]
+requires-python = ">=3.10"
+keywords = ["reinforcement-learning", "llm", "chain-of-thought", "grpo", "reasoning"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "torch>=2.1.0",
+    "transformers>=4.36.0",
+    "trl>=0.7.0",
+    "accelerate>=0.25.0",
+    "datasets>=2.16.0",
+    "peft>=0.7.0",
+    "bitsandbytes>=0.41.0",
+    "ray[default]>=2.9.0",
+    "wandb>=0.16.0",
+    "hydra-core>=1.3.0",
+    "omegaconf>=2.3.0",
+    "sympy>=1.12",
+    "latex2sympy2>=1.9.1",
+    "antlr4-python3-runtime==4.11.0",
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "rich>=13.0.0",
+    "typer>=0.9.0",
+    "pyyaml>=6.0",
+    "jsonlines>=4.0.0",
+    "tqdm>=4.66.0",
+    "einops>=0.7.0",
+    "flash-attn>=2.4.0",
+    "sentencepiece>=0.1.99",
+    "protobuf>=4.25.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.12.0",
+    "ruff>=0.1.0",
+    "mypy>=1.8.0",
+    "pre-commit>=3.6.0",
+]
+docs = [
+    "mkdocs>=1.5.0",
+    "mkdocs-material>=9.5.0",
+    "mkdocstrings[python]>=0.24.0",
+]
+
+[project.scripts]
+reasoning-rl = "reasoning_rl.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/reasoning-rl"
+Documentation = "https://github.com/yourusername/reasoning-rl#readme"
+Repository = "https://github.com/yourusername/reasoning-rl"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/reasoning_rl"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311"]
+include = '\.pyi?$'
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --cov=reasoning_rl --cov-report=term-missing"
+

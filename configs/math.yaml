@@ -1,0 +1,37 @@
+# MATH Dataset Training Configuration
+# Optimized for competition mathematics problems
+
+defaults:
+  - default
+
+# Override for MATH
+data:
+  train_dataset: "math"
+  eval_dataset: "math"
+  max_train_samples: null  # Use all ~7.5k samples
+  max_eval_samples: 500
+
+# MATH-specific training settings
+training:
+  num_epochs: 5  # More epochs for harder problems
+  batch_size: 2  # Smaller batch due to longer sequences
+  gradient_accumulation_steps: 8
+  learning_rate: 5.0e-7  # Lower LR for stability
+
+# MATH problems need more exploration
+grpo:
+  group_size: 16  # More samples for harder problems
+  temperature: 0.8  # Slightly higher for diversity
+  max_new_tokens: 1024  # Longer solutions needed
+  kl_coef: 0.03  # Lower KL penalty for more exploration
+
+# Reward tuning for MATH
+reward:
+  correctness_weight: 1.0
+  format_weight: 0.15
+  self_correction_bonus: 0.25  # Higher bonus for complex problems
+  intermediate_step_reward: 0.1  # More reward for intermediate steps
+
+logging:
+  wandb_run_name: "grpo-math"
+

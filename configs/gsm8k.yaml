@@ -1,0 +1,34 @@
+# GSM8K Training Configuration
+# Optimized for Grade School Math problems
+
+defaults:
+  - default
+
+# Override for GSM8K
+data:
+  train_dataset: "gsm8k"
+  eval_dataset: "gsm8k"
+  max_train_samples: null  # Use all ~7.5k samples
+  max_eval_samples: 500
+
+# GSM8K-specific training settings
+training:
+  num_epochs: 3
+  batch_size: 4
+  learning_rate: 1.0e-6
+
+# GSM8K problems are simpler, can use slightly smaller group
+grpo:
+  group_size: 8
+  temperature: 0.7
+  max_new_tokens: 512  # GSM8K solutions are shorter
+
+# Reward tuning for GSM8K
+reward:
+  correctness_weight: 1.0
+  format_weight: 0.1
+  self_correction_bonus: 0.15  # Slightly lower for simpler problems
+
+logging:
+  wandb_run_name: "grpo-gsm8k"
+

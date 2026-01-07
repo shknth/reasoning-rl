@@ -1,0 +1,24 @@
+# Distributed Training Configuration
+# Multi-GPU training with Ray
+
+defaults:
+  - default
+
+# Infrastructure for distributed training
+infra:
+  num_gpus: 4
+  distributed: true
+  use_ray: true
+
+# Scale up batch size with more GPUs
+training:
+  batch_size: 16  # Total across all GPUs
+  gradient_accumulation_steps: 2
+
+# Larger groups for better advantage estimation
+grpo:
+  group_size: 16
+  
+logging:
+  wandb_run_name: "grpo-distributed"
+
